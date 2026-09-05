@@ -2,13 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>🌴 Balneario Cedral - Tu Paraíso Familiar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comprobante de Pago</title>
     <style>
-        /* ============================================================
-                   RESET Y BASE
-                   ============================================================ */
         * {
             margin: 0;
             padding: 0;
@@ -16,724 +12,286 @@
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, #d4edda 0%, #b7e4c7 50%, #a3d8b3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
             min-height: 100vh;
-            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
-        /* ============================================================
-                   CONTENEDOR PRINCIPAL
-                   ============================================================ */
         .container {
-            max-width: 500px;
-            width: 100%;
             background: #ffffff;
-            border-radius: 48px 48px 28px 28px;
-            box-shadow: 0 30px 80px rgba(0, 40, 20, 0.35), 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            padding-bottom: 28px;
-            animation: fadeInUp 0.8s ease-out;
+            max-width: 750px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 35px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid #d0d0d0;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #0033a0;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
         }
 
-        /* ============================================================
-                   HEADER – HERO
-                   ============================================================ */
-        .hero {
-            background: linear-gradient(145deg, #0a6b3c, #15945a, #1fb873);
-            padding: 36px 24px 30px 24px;
-            text-align: center;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Decoración de fondo */
-        .hero::before {
-            content: "🌴🌺🌊";
-            position: absolute;
-            font-size: 6rem;
-            opacity: 0.08;
-            right: -20px;
-            bottom: -30px;
-            letter-spacing: 20px;
-            pointer-events: none;
-        }
-
-        .hero .logo-icon {
-            font-size: 3.8rem;
-            display: block;
-            margin-bottom: 2px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-8px);
-            }
-        }
-
-        .hero h1 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 3rem;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        .header .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #0033a0;
             letter-spacing: 1px;
-            line-height: 1.1;
         }
 
-        .hero h1 span {
-            color: #fcd34d;
-            text-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+        .header .logo span {
+            color: #ffcc00;
         }
 
-        .hero .slogan {
-            font-size: 1.15rem;
-            font-weight: 800;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            display: inline-block;
-            padding: 6px 24px;
-            border-radius: 60px;
-            margin-top: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+        .header .title {
+            text-align: right;
         }
 
-        .hero .horario {
-            margin-top: 16px;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(4px);
-            padding: 12px 18px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 1.05rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .header .title h1 {
+            font-size: 20px;
+            color: #1a1a2e;
+            font-weight: 700;
         }
 
-        .hero .horario .dias {
-            background: #fcd34d;
-            color: #0a6b3c;
-            padding: 2px 14px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 900;
-            text-transform: uppercase;
+        .header .title p {
+            font-size: 13px;
+            color: #666;
         }
 
-        /* ============================================================
-                   TARJETA DE PRECIOS
-                   ============================================================ */
-        .precios {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            background: linear-gradient(135deg, #fefce8, #fef3c7);
-            margin: -18px 20px 0 20px;
-            padding: 18px 20px;
-            border-radius: 24px;
-            border: 2px solid #fcd34d;
-            position: relative;
-            z-index: 2;
-            box-shadow: 0 8px 0 #d97706, 0 10px 30px rgba(217, 119, 6, 0.15);
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 30px;
+            background: #f7f9fc;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #e0e5ec;
         }
 
-        .precios .item {
-            text-align: center;
-        }
-
-        .precios .item .valor {
-            font-family: 'Fredoka One', cursive;
-            font-size: 2.6rem;
-            color: #0a6b3c;
-            line-height: 1;
-        }
-
-        .precios .item .valor .moneda {
-            font-size: 1.4rem;
-        }
-
-        .precios .item .etiqueta {
-            font-weight: 900;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            color: #6b7280;
-            letter-spacing: 0.5px;
-        }
-
-        .precios .item .etiqueta .icono {
-            display: block;
-            font-size: 1.4rem;
-        }
-
-        /* ============================================================
-                   SECCIÓN: TÍTULOS
-                   ============================================================ */
-        .seccion {
-            padding: 20px 20px 4px 20px;
-        }
-
-        .seccion h2 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.6rem;
-            color: #0a6b3c;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .seccion h2 .badge {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            font-size: 0.6rem;
-            padding: 4px 16px;
-            border-radius: 60px;
-            color: #1e3a2f;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        /* ============================================================
-                   TARJETAS DE PROMOCIONES
-                   ============================================================ */
-        .promo-card {
-            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-            border-radius: 24px;
-            padding: 18px 20px;
-            margin-bottom: 16px;
-            border-left: 6px solid #0a6b3c;
-            box-shadow: 0 4px 16px rgba(10, 107, 60, 0.10);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .promo-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(10, 107, 60, 0.18);
-        }
-
-        .promo-card .titulo-promo {
-            font-weight: 900;
-            font-size: 1.2rem;
-            color: #064e3b;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .promo-card .titulo-promo .emoji-big {
-            font-size: 2rem;
-        }
-
-        .promo-card .descripcion {
-            color: #1e3a2f;
-            font-size: 0.95rem;
-            margin-top: 6px;
-            padding-left: 0px;
+        .info-grid .label {
             font-weight: 600;
-            line-height: 1.5;
+            color: #555;
+            font-size: 14px;
         }
 
-        .promo-card .descripcion strong {
-            color: #0a6b3c;
+        .info-grid .value {
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 15px;
+            word-break: break-all;
         }
 
-        .promo-card .destacado {
-            background: linear-gradient(135deg, #fef3c7, #fde68a);
-            padding: 6px 18px;
-            border-radius: 40px;
+        .info-grid .value.monto-pago {
+            color: #0033a0;
+            font-size: 20px;
+        }
+
+        .info-grid .value.monto-retiro {
+            color: #28a745;
+            font-size: 22px;
             font-weight: 800;
-            font-size: 0.85rem;
-            color: #78350f;
-            display: inline-block;
-            margin-top: 8px;
         }
 
-        /* ============================================================
-                   SISTEMA DE PUNTOS – TARJETA FIDELIDAD
-                   ============================================================ */
-        .puntos-box {
-            background: linear-gradient(145deg, #fefce8, #fde68a);
-            border-radius: 24px;
-            padding: 20px 18px 18px 18px;
-            border: 2px solid #f59e0b;
-            margin-bottom: 16px;
+        .hash-box {
+            background: #0d1117;
+            color: #58a6ff;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            padding: 16px 20px;
+            border-radius: 10px;
             text-align: center;
-            box-shadow: 0 6px 0 #b45309, 0 10px 30px rgba(180, 83, 9, 0.12);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .puntos-box::before {
-            content: "⭐";
-            position: absolute;
-            font-size: 5rem;
-            opacity: 0.06;
-            right: -10px;
-            bottom: -10px;
-        }
-
-        .puntos-box .titulo {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.5rem;
-            color: #78350f;
-        }
-
-        .puntos-box .regla {
-            font-weight: 800;
-            font-size: 1rem;
-            color: #451a03;
-            margin: 8px 0 12px 0;
-        }
-
-        .puntos-box .regla .punto {
-            background: white;
-            padding: 2px 12px;
-            border-radius: 40px;
-        }
-
-        .puntos-meter {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            margin: 12px 0;
-            flex-wrap: wrap;
-        }
-
-        .puntos-meter .escala {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .puntos-meter .escala .circulo {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #e5e7eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 900;
-            color: #6b7280;
-            border: 2px solid #d1d5db;
-        }
-
-        .puntos-meter .escala .circulo.activo {
-            background: #fbbf24;
-            border-color: #d97706;
-            color: #78350f;
-        }
-
-        .puntos-meter .escala .circulo.activo-completo {
-            background: #0a6b3c;
-            border-color: #064e3b;
-            color: white;
-        }
-
-        .puntos-meter .flecha {
-            font-size: 1.4rem;
-            color: #b45309;
-        }
-
-        .puntos-box .premio {
-            background: white;
-            padding: 8px 20px;
-            border-radius: 60px;
-            display: inline-block;
-            font-weight: 900;
-            color: #0a6b3c;
-            font-size: 1rem;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            border: 2px solid #fcd34d;
-        }
-
-        .puntos-box .premio .iconos {
-            font-size: 1.4rem;
-        }
-
-        /* ============================================================
-                   BOTÓN WHATSAPP – LLAMATIVO
-                   ============================================================ */
-        .btn-whatsapp {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: linear-gradient(135deg, #25d366, #128C7E);
-            color: white;
-            font-weight: 900;
-            font-size: 1.3rem;
-            padding: 18px 20px;
-            border-radius: 60px;
-            text-decoration: none;
-            margin: 20px 20px 12px 20px;
-            box-shadow: 0 8px 0 #0d6b4a, 0 10px 30px rgba(37, 211, 102, 0.3);
-            transition: all 0.08s linear;
             letter-spacing: 0.5px;
+            margin: 18px 0;
+            border: 2px solid #30363d;
+            word-break: break-all;
+        }
+
+        .hash-box small {
+            display: block;
+            color: #8b949e;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #e0e5ec;
+            padding-top: 18px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-bar .estado {
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0033a0;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 30px;
             border: none;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-whatsapp::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .btn-whatsapp:hover::after {
-            opacity: 1;
-        }
-
-        .btn-whatsapp:hover {
-            transform: translateY(4px);
-            box-shadow: 0 4px 0 #0d6b4a, 0 10px 30px rgba(37, 211, 102, 0.2);
-        }
-
-        .btn-whatsapp .whatsapp-icon {
-            font-size: 2rem;
-        }
-
-        .btn-whatsapp .btn-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1.2;
-        }
-
-        .btn-whatsapp .btn-text small {
-            font-weight: 400;
-            font-size: 0.7rem;
-            opacity: 0.85;
-        }
-
-        /* ============================================================
-                   BOTÓN SECUNDARIO
-                   ============================================================ */
-        .btn-secundario {
-            display: block;
-            background: #eef2ff;
-            color: #1e3a2f;
-            font-weight: 800;
-            padding: 14px;
-            border-radius: 60px;
-            text-decoration: none;
-            text-align: center;
-            margin: 0 20px 0 20px;
-            border: 2px solid #c7d2fe;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-secundario:hover {
-            background: #e0e7ff;
-            border-color: #818cf8;
-            transform: scale(1.01);
-        }
-
-        /* ============================================================
-                   PRUEBA SOCIAL
-                   ============================================================ */
-        .social {
-            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
-            margin: 20px 20px 0 20px;
-            padding: 16px 18px;
-            border-radius: 24px;
-            border-left: 6px solid #059669;
-            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.08);
-        }
-
-        .social .estrellas {
-            color: #f59e0b;
-            font-size: 1.5rem;
-            letter-spacing: 3px;
-        }
-
-        .social .nombre {
-            font-weight: 900;
-            font-size: 0.95rem;
-            color: #064e3b;
-        }
-
-        .social .texto {
-            font-weight: 400;
-            color: #374151;
-            font-size: 0.9rem;
-            margin-top: 2px;
-        }
-
-        /* ============================================================
-                   FOOTER
-                   ============================================================ */
-        .footer {
-            text-align: center;
-            font-size: 0.7rem;
-            color: #6b7280;
-            padding: 18px 20px 0 20px;
-            margin-top: 16px;
-            border-top: 2px dashed #e5e7eb;
-            margin-left: 20px;
-            margin-right: 20px;
-        }
-
-        .footer strong {
-            color: #0a6b3c;
-        }
-
-        .footer .ubicacion {
             font-weight: 700;
-            font-size: 0.8rem;
-            color: #1e3a2f;
-            margin-top: 2px;
+            font-size: 13px;
+            transition: background 0.3s;
         }
 
-        /* ============================================================
-                   RESPONSIVE – AJUSTES FINOS
-                   ============================================================ */
-        @media (max-width: 420px) {
-            .hero h1 {
-                font-size: 2.4rem;
+        .btn:hover {
+            background: #00247a;
+        }
+
+        .simulacion {
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 18px;
+            letter-spacing: 1px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 20px;
             }
-            .hero .horario {
-                font-size: 0.9rem;
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
                 gap: 8px;
-                padding: 10px 14px;
             }
-            .precios .item .valor {
-                font-size: 2rem;
+            .header .title {
+                text-align: left;
             }
-            .precios {
-                gap: 20px;
-                padding: 14px 16px;
+            .footer-bar {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
             }
-            .btn-whatsapp {
-                font-size: 1.1rem;
-                padding: 16px 16px;
-                flex-wrap: wrap;
-                text-align: center;
-            }
-            .btn-whatsapp .btn-text {
-                align-items: center;
-            }
-            .seccion h2 {
-                font-size: 1.3rem;
-            }
-            .puntos-meter .escala .circulo {
-                width: 22px;
-                height: 22px;
-                font-size: 0.6rem;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            .precios .item .valor {
-                font-size: 1.6rem;
-            }
-            .precios {
-                gap: 12px;
-                padding: 12px 12px;
-            }
-            .promo-card .titulo-promo {
-                font-size: 1rem;
-            }
-        }
-
-        /* ============================================================
-                   ANIMACIÓN DE PARPADEO PARA EL BOTÓN
-                   ============================================================ */
-        @keyframes pulse-whatsapp {
-            0%,
-            100% {
-                box-shadow: 0 8px 0 #0d6b4a, 0 0 0 0 rgba(37, 211, 102, 0.4);
-            }
-            50% {
-                box-shadow: 0 8px 0 #0d6b4a, 0 0 0 12px rgba(37, 211, 102, 0);
-            }
-        }
-
-        .btn-whatsapp {
-            animation: pulse-whatsapp 2s ease-in-out infinite;
-        }
-
-        .btn-whatsapp:hover {
-            animation: none;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- ============================================================
-        HEADER
-        ============================================================ -->
-        <div class="hero">
-            <span class="logo-icon">🌴</span>
-            <h1>Balneario <span>Cedral</span></h1>
-            <div class="slogan">🏊‍♂️ Diversión familiar sin igual</div>
-            <div class="horario">
-                <span>🕐 <span class="dias">Lun – Dom</span></span>
-                <span><strong>10:00 AM</strong> — <strong>8:00 PM</strong></span>
-            </div>
+    <!-- ENCABEZADO -->
+    <div class="header">
+        <div class="logo">BANCO <span>PICHINCHA</span></div>
+        <div class="title">
+            <h1>COMPROBANTE DE PAGO</h1>
+            <p>Transacción electrónica</p>
         </div>
-
-        <!-- ============================================================
-        PRECIOS
-        ============================================================ -->
-        <div class="precios">
-            <div class="item">
-                <div class="valor"><span class="moneda">$</span>1<span class="moneda" style="font-size:1rem;">.00</span></div>
-                <div class="etiqueta"><span class="icono">👨</span> Adultos</div>
-            </div>
-            <div class="item">
-                <div class="valor"><span class="moneda">$</span>0<span class="moneda" style="font-size:1rem;">.50</span></div>
-                <div class="etiqueta"><span class="icono">🧒</span> Niños</div>
-            </div>
-        </div>
-
-        <!-- ============================================================
-        PROMO 1: 5 PERSONAS = CERVEZA
-        ============================================================ -->
-        <div class="seccion">
-            <h2>🍻 Promo Especial <span class="badge">🔥 Hot</span></h2>
-
-            <div class="promo-card">
-                <div class="titulo-promo">
-                    <span class="emoji-big">🍺</span> Lleva 5 y gana 1
-                </div>
-                <div class="descripcion">
-                    Por cada <strong>5 personas</strong> que ingresen juntas,
-                    <strong>una cerveza de bienvenida</strong> es cortesía de la casa.
-                </div>
-                <span class="destacado">🎁 Válido todos los días</span>
-            </div>
-        </div>
-
-        <!-- ============================================================
-        SISTEMA DE PUNTOS
-        ============================================================ -->
-        <div class="seccion">
-            <h2>⭐ Recomienda y Gana</h2>
-
-            <div class="puntos-box">
-                <div class="titulo">🏆 Puntos por Recomendados</div>
-                <div class="regla">
-                    <span class="punto">👤 1 persona = 1 punto</span>
-                </div>
-
-                <!-- MEDIDOR DE PUNTOS VISUAL -->
-                <div class="puntos-meter">
-                    <div class="escala">
-                        <span class="circulo activo">1</span>
-                        <span class="circulo">2</span>
-                        <span class="circulo">3</span>
-                    </div>
-                    <span class="flecha">➜</span>
-                    <div style="font-weight:900; font-size:0.9rem; color:#78350f;">
-                        🎁 <strong>Bebida Gratis</strong>
-                    </div>
-                </div>
-
-                <div style="font-size:0.9rem; font-weight:700; color:#451a03; margin-bottom:8px;">
-                    ¡Acumula 3 puntos y canjea!
-                </div>
-
-                <div class="premio">
-                    <span class="iconos">🥤🧃🥤</span>
-                    Agua · Ponimalta · Refresco
-                </div>
-
-                <div style="margin-top:10px; font-size:0.8rem; color:#78350f; font-weight:700; background:rgba(255,255,255,0.5); padding:4px 12px; border-radius:30px; display:inline-block;">
-                    ⚡ Canjea cuando quieras
-                </div>
-            </div>
-        </div>
-
-        <!-- ============================================================
-        BOTÓN WHATSAPP PRINCIPAL
-        ============================================================ -->
-        <a href="https://wa.me/5930991987552?text=¡Hola!%20Quiero%20visitar%20el%20Balneario%20Cedral%20y%20quiero%20saber%20más%20sobre%20las%20promociones" 
-           class="btn-whatsapp" target="_blank">
-            <span class="whatsapp-icon">💬</span>
-            <span class="btn-text">
-                ¡Quiero ir!
-                <small>Reserva tu lugar ahora</small>
-            </span>
-        </a>
-
-        <!-- ============================================================
-        BOTÓN SECUNDARIO
-        ============================================================ -->
-        <a href="https://wa.me/5930991987552?text=Hola,%20quisiera%20información%20de%20grupos%20y%20promociones%20del%20Balneario%20Cedral" 
-           class="btn-secundario" target="_blank">
-            📋 Preguntar por grupos grandes
-        </a>
-
-        <!-- ============================================================
-        PRUEBA SOCIAL
-        ============================================================ -->
-        <div class="social">
-            <div class="estrellas">★★★★★</div>
-            <div class="nombre">¡Más de 50 familias ya nos visitaron!</div>
-            <div class="texto">
-                "Excelente ambiente, precios súper accesibles y las promos son increíbles. ¡Volveremos!" — Familia Pérez
-            </div>
-        </div>
-
-        <!-- ============================================================
-        FOOTER
-        ============================================================ -->
-        <div class="footer">
-            <strong>🌴 Balneario Cedral</strong> · Promociones válidas hasta nuevo aviso<br />
-            <span class="ubicacion">📍 [Tu Ciudad] · ¡Te esperamos!</span><br />
-            <span id="fecha-actual"></span>
-        </div>
-
     </div>
 
-    <!-- ============================================================
-    SCRIPT: FECHA AUTOMÁTICA
-    ============================================================ -->
-    <script>
-        const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-        const hoy = new Date();
-        const fecha = hoy.getDate() + " de " + meses[hoy.getMonth()] + " de " + hoy.getFullYear();
-        document.getElementById("fecha-actual").textContent = "📅 " + fecha;
-    </script>
+    <!-- DATOS DEL PAGO -->
+    <div class="info-grid">
+        <span class="label">Banco emisor:</span>
+        <span class="value">Banco Pichincha</span>
+
+        <span class="label">Beneficiario:</span>
+        <span class="value">Miguel Fonseca</span>
+
+        <span class="label">N° Cuenta débito:</span>
+        <span class="value">2203838240</span>
+
+        <span class="label">Monto pagado:</span>
+        <span class="value monto-pago">$525.00 USD</span>
+
+        <span class="label">Monto a retirar:</span>
+        <span class="value monto-retiro">$80,000.00 USD</span>
+
+        <span class="label">Concepto:</span>
+        <span class="value">Activación de cuenta de trading</span>
+
+        <span class="label">Fecha y hora:</span>
+        <span class="value" id="fecha"></span>
+
+        <span class="label">N° Transacción:</span>
+        <span class="value">PCH-2026-09-04-7734</span>
+
+        <span class="label">Estado:</span>
+        <span class="value estado">✔ Confirmado</span>
+    </div>
+
+    <!-- HASH DE BITCOIN SIMULADO -->
+    <div class="hash-box">
+        <small>🔗 Hash de transacción Bitcoin</small>
+        <span id="hashGenerado">0000000000000000000000000000000000000000000000000000000000000000</span>
+    </div>
+
+    <!-- TÉRMINOS DE RETIRO -->
+    <div style="background:#f0f3f8; padding:14px 18px; border-radius:10px; font-size:13px; color:#333; margin:12px 0;">
+        <strong>📌 Términos de retiro:</strong><br />
+        • Retiros de lunes a viernes desde <strong>$5</strong> hasta <strong>$100</strong>.<br />
+        • Usar cuenta débito con prudencia. Si excedes el número de retiros, tu cuenta podría bloquearse.
+    </div>
+
+    <!-- BOTÓN -->
+    <div style="text-align:center; margin: 10px 0 5px 0;">
+        <button class="btn" onclick="generarNuevoHash()">🔄 Generar nuevo hash</button>
+    </div>
+
+    <!-- PIE -->
+    <div class="footer-bar">
+        <span>📄 Comprobante #PCH-2026-09-04-7734</span>
+        <span class="estado">● Transacción exitosa</span>
+    </div>
+
+    <!-- LÍNEA DE SIMULACIÓN (DISCRETA) -->
+    <div class="simulacion">
+        ______________________________________________________<br />
+        DOCUMENTO DE SIMULACIÓN - SIN VALOR LEGAL
+    </div>
+
+</div>
+
+<script>
+    // Fecha actual
+    document.getElementById('fecha').textContent = new Date().toLocaleString('es-EC', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    // Generar hash falso
+    function generarHashFalso() {
+        const chars = '0123456789abcdef';
+        let hash = '';
+        for (let i = 0; i < 64; i++) {
+            hash += chars[Math.floor(Math.random() * 16)];
+        }
+        return hash;
+    }
+
+    function generarNuevoHash() {
+        document.getElementById('hashGenerado').textContent = generarHashFalso();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('hashGenerado').textContent = generarHashFalso();
+    });
+</script>
 
 </body>
 </html>
